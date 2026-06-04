@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junkies FA Auction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--surface3:#2e2e2e;
+  --border:#333;--border2:#444;
+  --text:#f0f0f0;--text2:#999;--text3:#666;
+  --green:#4ade80;--green-bg:rgba(74,222,128,0.1);--green-border:rgba(74,222,128,0.3);
+  --red:#f87171;--red-bg:rgba(248,113,113,0.1);--red-border:rgba(248,113,113,0.35);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,0.1);--amber-border:rgba(251,191,36,0.3);
+  --blue:#60a5fa;--blue-bg:rgba(96,165,250,0.1);--blue-border:rgba(96,165,250,0.3);
+  --purple:#a78bfa;--purple-bg:rgba(167,139,250,0.1);--purple-border:rgba(167,139,250,0.3);
+  --radius:6px;--radius-lg:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+code,pre,.mono{font-family:'DM Mono',monospace}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.app{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;flex-wrap:wrap;gap:10px}
+.logo{font-size:15px;font-weight:600;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.logo i{color:var(--amber);font-size:17px}
+.comm-bar{background:var(--purple-bg);border:1px solid var(--purple-border);border-radius:var(--radius);padding:7px 12px;margin-bottom:1rem;display:none;align-items:center;gap:7px;font-size:12px;color:var(--purple)}
+.comm-bar.show{display:flex}
+.nav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:3px}
+.nav-btn{padding:5px 12px;border-radius:4px;font-size:12px;cursor:pointer;border:none;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s}
+.nav-btn:hover{color:var(--text);background:var(--surface2)}
+.nav-btn.active{background:var(--surface3);color:var(--text);border:1px solid var(--border)}
+input,select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;width:100%;padding:0 10px;height:34px;transition:border .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--border2)}
+input[type=password]{letter-spacing:2px}
+input[type=password]::placeholder{letter-spacing:0}
+textarea{height:auto;padding:8px 10px;resize:vertical;line-height:1.5}
+select option{background:var(--surface2)}
+label{font-size:11px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+button{height:34px;padding:0 14px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .15s;font-weight:500}
+button:hover{background:var(--surface2);border-color:var(--border2)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+button.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+button.primary:hover{opacity:.88}
+button.sm{height:26px;padding:0 9px;font-size:12px}
+button.danger{color:var(--red);border-color:var(--red-border)}
+button.danger:hover{background:var(--red-bg)}
+button.match-btn{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+button.pass-btn{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card-title{font-size:13px;font-weight:600;margin-bottom:.75rem;color:var(--text)}
+.card-sub{font-size:12px;color:var(--text2);margin-bottom:.75rem;line-height:1.6}
+.badge{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600;letter-spacing:.3px;white-space:nowrap;font-family:'DM Mono',monospace}
+.b-ufa{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.b-rfa{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.b-active{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.b-won{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.b-pending{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+.b-match{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.pgrid{display:grid;gap:5px}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;display:flex;align-items:center;gap:12px;transition:border .15s}
+.pc:hover{border-color:var(--border2)}
+.pc.outbid-card{border-color:var(--red-border);background:var(--red-bg)}
+.pleft{flex:0 0 180px}
+.pname{font-weight:600;font-size:13px;color:var(--text)}
+.pmeta{font-size:11px;color:var(--text2);margin-top:2px;font-family:'DM Mono',monospace}
+.pright{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.timer{font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;white-space:nowrap}
+.timer.urgent{color:var(--red)}
+.leading-tag{font-size:12px;color:var(--green);font-weight:600;white-space:nowrap}
+.outbid-tag{display:inline-flex;align-items:center;gap:4px;background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius);padding:2px 8px;font-size:12px;font-weight:600;color:var(--red);white-space:nowrap}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:1rem}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;text-align:center}
+.sc.alert{border-color:var(--red-border);background:var(--red-bg)}
+.snum{font-size:22px;font-weight:600;font-family:'DM Mono',monospace}
+.sc.alert .snum{color:var(--red)}
+.slbl{font-size:10px;color:var(--text2);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;font-weight:500}
+.sc.alert .slbl{color:var(--red)}
+.outbid-banner{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius);padding:10px 14px;margin-bottom:.75rem;display:none;align-items:center;gap:10px}
+.outbid-banner.show{display:flex}
+.ob-icon{font-size:20px;color:var(--red);flex-shrink:0}
+.ob-title{font-size:13px;font-weight:600;color:var(--red)}
+.ob-sub{font-size:12px;color:var(--red);opacity:.8}
+.filters{display:flex;gap:5px;margin-bottom:.75rem;flex-wrap:wrap}
+.filters button{font-size:11px;height:24px;padding:0 10px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.filters button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sec{display:none}.sec.active{display:block}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;width:100%;max-width:360px}
+.login-logo{font-size:28px;color:var(--amber);margin-bottom:1rem;text-align:center}
+.login-title{font-size:18px;font-weight:700;text-align:center;margin-bottom:.25rem;letter-spacing:-.3px}
+.login-sub{font-size:12px;color:var(--text2);text-align:center;margin-bottom:1.5rem}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+.field{margin-bottom:.75rem}
+.modal-overlay{background:rgba(0,0,0,.7);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;min-height:180px}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;max-width:340px;width:100%}
+.modal-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.modal-meta{font-size:12px;color:var(--text2);margin-bottom:.5rem}
+.modal-quota{font-size:12px;color:var(--text2);margin-bottom:.75rem;font-family:'DM Mono',monospace}
+.modal-err{background:var(--red-bg);border:1px solid var(--red-border);border-radius:var(--radius);padding:10px 12px;margin-bottom:.75rem;display:none;gap:8px;align-items:flex-start}
+.modal-err.show{display:flex}
+.modal-err-icon{color:var(--red);font-size:16px;flex-shrink:0;margin-top:1px}
+.modal-err-txt{font-size:12px;color:var(--red);font-weight:500;line-height:1.5}
+.modal-actions{display:flex;gap:8px}
+.loader{display:flex;align-items:center;justify-content:center;min-height:100vh;gap:10px;flex-direction:column}
+.spin{width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--text2);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.notif{position:fixed;top:16px;right:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;font-size:13px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s;max-width:300px}
+.notif.show{opacity:1}
+.notif.ok{border-color:var(--green-border);color:var(--green)}
+.notif.err{border-color:var(--red-border);color:var(--red)}
+.notif.info{border-color:var(--blue-border);color:var(--blue)}
+.pw-table{width:100%;border-collapse:collapse;font-size:13px}
+.pw-table td{padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:middle}
+.pw-table tr:last-child td{border-bottom:none}
+.pw-table td:first-child{font-weight:500;width:160px;color:var(--text)}
+.ptable{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.ptable th{font-size:10px;font-weight:600;color:var(--text2);text-align:left;padding:5px 6px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.4px}
+.ptable td{padding:5px 6px;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DM Mono',monospace;font-size:11px}
+.ptable tr:last-child td{border-bottom:none}
+.ptable tr.err td{background:var(--red-bg);color:var(--red)}
+.flex-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:.75rem}
+.flex-row .field{margin-bottom:0}
+.empty{text-align:center;padding:2rem;color:var(--text2);font-size:13px}
+.limit-tag{font-size:11px;color:var(--amber);white-space:nowrap}
+.rfa-owner{font-size:10px;color:var(--amber);font-family:'DM Mono',monospace;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+<div id="loading" class="loader"><div class="spin"></div><span style="font-size:13px;color:var(--text2)">Loading auction room…</span></div>
+
+<div id="login-wrap" style="display:none">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo"><i class="ti ti-trophy"></i></div>
+      <div class="login-title">Junkies FA Auction</div>
+      <div class="login-sub">Rolling blind bidding · UFA &amp; RFA · 24h window</div>
+      <div class="field">
+        <label>Your team</label>
+        <select id="login-team"><option value="">— select team —</option></select>
+      </div>
+      <button class="primary" style="width:100%;margin-top:.25rem" onclick="doLogin()">Enter Auction Room</button>
+      <hr class="divider">
+      <button style="width:100%;font-size:12px" onclick="doCommLogin()"><i class="ti ti-shield" style="font-size:13px;vertical-align:-1px;margin-right:5px"></i>Commissioner login</button>
+    </div>
+  </div>
+</div>
+
+<div id="main-app" class="app" style="display:none">
+  <div class="hdr">
+    <div class="logo">
+      <i class="ti ti-trophy"></i>
+      Junkies FA
+      <span id="user-badge" style="font-size:11px;background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border);padding:2px 8px;border-radius:4px;font-weight:600;letter-spacing:.3px"></span>
+      <span style="font-size:11px;color:var(--text2)"><span id="sdot" style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:3px;vertical-align:middle"></span><span id="stxt">Live</span></span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <div class="nav">
+        <button class="nav-btn active" onclick="switchTab('bid')">My Bids</button>
+        <button class="nav-btn" id="tab-all" onclick="switchTab('all')">All Players</button>
+        <button class="nav-btn" id="tab-admin" style="display:none" onclick="switchTab('admin')"><i class="ti ti-settings" style="font-size:13px;vertical-align:-1px"></i> Manage</button>
+      </div>
+      <button class="sm" onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div id="comm-bar" class="comm-bar">
+    <i class="ti ti-shield" style="font-size:14px"></i>
+    <span id="comm-bar-txt"></span>
+  </div>
+
+  <div id="sec-bid" class="sec active">
+    <div id="outbid-banner" class="outbid-banner">
+      <div class="ob-icon"><i class="ti ti-alert-triangle"></i></div>
+      <div>
+        <div class="ob-title" id="ob-title">You've been outbid!</div>
+        <div class="ob-sub" id="ob-sub"></div>
+      </div>
+    </div>
+    <div class="stats-row" id="my-stats"></div>
+    <div class="filters">
+      <button class="active" onclick="setF1('all',this)">All</button>
+      <button onclick="setF1('active',this)">Active</button>
+      <button onclick="setF1('match',this)">Needs decision</button>
+      <button onclick="setF1('won',this)">Won</button>
+    </div>
+    <div class="pgrid" id="my-bid-list"></div>
+  </div>
+
+  <div id="sec-all" class="sec">
+    <p style="font-size:12px;color:var(--text2);margin-bottom:.75rem">Bids are blind — you see your standing but not others' amounts.</p>
+    <div class="filters">
+      <button class="active" onclick="setF2('all',this)">All</button>
+      <button onclick="setF2('active',this)">Active</button>
+      <button onclick="setF2('match',this)">Match window</button>
+      <button onclick="setF2('won',this)">Won</button>
+    </div>
+    <div class="pgrid" id="all-player-list"></div>
+  </div>
+
+  <div id="sec-admin" class="sec">
+    <div class="card">
+      <div class="card-title">Add single player</div>
+      <div class="flex-row">
+        <div class="field" style="flex:2"><label>Player name</label><input id="add-name" placeholder="e.g. Justin Jefferson"></div>
+        <div class="field" style="flex:0 0 80px"><label>Position</label>
+          <select id="add-pos"><option>WR</option><option>RB</option><option>QB</option><option>TE</option><option>K</option><option>DEF</option></select>
+        </div>
+        <div class="field" style="flex:0 0 70px"><label>NFL</label><input id="add-nfl" placeholder="MIN"></div>
+        <div class="field" style="flex:0 0 72px"><label>Type</label>
+          <select id="add-type" onchange="toggleOwner()"><option value="UFA">UFA</option><option value="RFA">RFA</option></select>
+        </div>
+        <div class="field" id="add-owner-field" style="display:none;flex:0 0 150px"><label>Original owner</label>
+          <select id="add-owner"><option value="">— select —</option></select>
+        </div>
+        <button class="primary" id="add-btn" onclick="addPlayer()" style="margin-top:auto;flex-shrink:0">Add</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Bulk CSV import</div>
+      <div class="card-sub">Format: <span class="mono">Name, Position, NFL Team, UFA/RFA, Original Owner (RFA only)</span></div>
+      <textarea id="csv-input" rows="6" placeholder="Josh Allen, QB, BUF, UFA&#10;Jaylen Waddle, WR, MIA, RFA, Bowers' Castle"></textarea>
+      <div style="display:flex;gap:8px;margin-top:.75rem;flex-wrap:wrap">
+        <button class="primary" onclick="parseCSV()">Preview import</button>
+        <button onclick="document.getElementById('csv-input').value='';document.getElementById('csv-preview').innerHTML=''">Clear</button>
+      </div>
+      <div id="csv-preview" style="margin-top:1rem"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">All bids — commissioner view</div>
+      <div class="filters">
+        <button class="active" onclick="setFA('all',this)">All</button>
+        <button onclick="setFA('active',this)">Active</button>
+        <button onclick="setFA('match',this)">Match window</button>
+        <button onclick="setFA('won',this)">Won</button>
+        <button onclick="setFA('pending',this)">No bids</button>
+      </div>
+      <div class="pgrid" id="admin-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tools</div>
+      <button class="danger" onclick="clearAll()">Clear all auction data</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEAMS=["Bowers' Castle","Boomtown McDeezers","IP","SNOW","Kittle Nixers","Mahomes Depot","Fake Jerguson","Lamar JackOffs","MANN","BB","WWJDD","SweedmanMiller"];
+const COMM_PASS='commish2024';
+const H24=24*60*60*1000;
+const H12=12*60*60*1000;
+const BID_WINDOW=H12;
+const MAX_BIDS=5;
+const POLL=10000;
+
+const BIN_ID='6a21ccffda38895dfe884e2b';
+const API_KEY='$2a$10$MxQWSPeRurqsxOmSj9QBw.4frRXO7fDGWKzG.Clh8jU5ihkULxCLi';
+const BIN_URL=`https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+let S={players:[],bids:{},bidHistory:{},commSeen:null};
+let ME=null,COMM=false;
+let f1='all',f2='all',fA='all';
+let pollT=null,tickT=null,saving=false,bidPid=null;
+
+function uid(){return Date.now()+'_'+Math.random().toString(36).slice(2);}
+
+function notify(msg,type='info'){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.className='notif show '+type;
+  clearTimeout(n._t);n._t=setTimeout(()=>n.className='notif',3200);
+}
+
+function syncUI(s){
+  const dot=document.getElementById('sdot'),txt=document.getElementById('stxt');
+  if(!dot)return;
+  dot.style.background=s==='sy'?'var(--amber)':s==='er'?'var(--red)':'var(--green)';
+  txt.textContent=s==='sy'?'Syncing…':s==='er'?'Offline':'Live';
+}
+
+async function loadS(){
+  try{
+    syncUI('sy');
+    const r=await fetch(BIN_URL+'/latest',{headers:{'X-Master-Key':API_KEY,'X-Bin-Meta':'false'}});
+    if(!r.ok)throw new Error('Load failed');
+    const data=await r.json();
+    if(!data.bidHistory)data.bidHistory={};
+    if(!data.players)data.players=[];
+    if(!data.bids)data.bids={};
+    S=data;
+    syncUI('ok');
+  }catch(e){syncUI('er');console.error(e);}
+}
+
+async function saveS(){
+  if(saving)return;saving=true;
+  try{
+    syncUI('sy');
+    const r=await fetch(BIN_URL,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json','X-Master-Key':API_KEY},
+      body:JSON.stringify(S)
+    });
+    if(!r.ok)throw new Error('Save failed');
+    syncUI('ok');
+  }catch(e){syncUI('er');notify('Save failed — check connection','err');console.error(e);}
+  finally{saving=false;}
+}
+
+function getTop(pid){const b=S.bids[pid]||[];return b.length?b.reduce((a,x)=>x.amount>a.amount?x:a):null;}
+function getMyBid(pid){return(S.bids[pid]||[]).find(b=>b.team===ME)||null;}
+
+function getStatus(p){
+  const top=getTop(p.id);if(!top)return'pending';
+  const now=Date.now(),age=now-top.time;
+  if(age<H24)return'active';
+  if(p.type==='RFA'&&p.originalOwner&&p.originalOwner!==top.team){
+    if(p.rfaDecision)return'won';
+    if(now-(top.time+H24)<H12)return'match';
+  }
+  return'won';
+}
+function getRemMs(p){
+  const top=getTop(p.id);if(!top)return null;
+  const st=getStatus(p),now=Date.now();
+  if(st==='active')return Math.max(0,H24-(now-top.time));
+  if(st==='match')return Math.max(0,(top.time+H24+H12)-now);
+  return null;
+}
+function fmt(ms){
+  if(ms===null)return'';if(ms<=0)return'Expired';
+  const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);
+  return h+'h '+m+'m '+s+'s';
+}
+function getWinner(p){
+  const top=getTop(p.id);if(!top||getStatus(p)!=='won')return null;
+  if(p.type==='RFA'&&p.originalOwner&&p.originalOwner!==top.team&&p.rfaDecision==='match')return p.originalOwner;
+  return top.team;
+}
+function pf(p,f){return f==='all'||getStatus(p)===f;}
+
+function fmtAgo(ms){
+  const s=Math.floor(ms/1000);if(s<60)return'just now';
+  const m=Math.floor(s/60);if(m<60)return m+'m ago';
+  const h=Math.floor(m/60);if(h<24)return h+'h ago';
+  return Math.floor(h/24)+'d ago';
+}
+
+function updateCommBar(){
+  const bar=document.getElementById('comm-bar');
+  const txt=document.getElementById('comm-bar-txt');
+  if(!bar||COMM){if(bar)bar.classList.remove('show');return;}
+  bar.classList.add('show');
+  txt.textContent=S.commSeen?'Commissioner last active: '+fmtAgo(Date.now()-S.commSeen):'Commissioner has not yet accessed the auction room';
+}
+
+function playerCard(p,mode){
+  const st=getStatus(p),top=getTop(p.id),myBid=getMyBid(p.id);
+  const rem=getRemMs(p),urgent=rem!==null&&rem<3600000&&rem>0;
+  const winner=getWinner(p),isMyRFA=p.type==='RFA'&&p.originalOwner===ME;
+  const leading=top&&top.team===ME,outbid=myBid&&top&&top.team!==ME&&st==='active';
+  const now=Date.now();
+  const rb=ME?(S.bidHistory[p.id]||[]).filter(e=>e.team===ME&&now-e.ts<BID_WINDOW).length:0;
+  const atLimit=rb>=MAX_BIDS;
+  const match=st==='match';
+
+  const tb=`<span class="badge ${p.type==='RFA'?'b-rfa':'b-ufa'}">${p.type}</span>`;
+  const sb=st==='active'?'<span class="badge b-active">Active</span>'
+    :st==='match'?'<span class="badge b-match">Match</span>'
+    :st==='won'?'<span class="badge b-won">Won</span>'
+    :'<span class="badge b-pending">No bids</span>';
+  const timerH=rem!==null&&st!=='won'?`<span class="timer${urgent?' urgent':''}" data-pid="${p.id}">${fmt(rem)}</span>`:'';
+
+  let actions='';
+  if(mode==='owner'||mode==='all'){
+    const cnt=mode==='all'?`<span style="font-size:11px;color:var(--text2)">${(S.bids[p.id]||[]).length} bids</span>`:'';
+    if(match&&isMyRFA&&mode==='owner'){
+      actions=`<span style="font-size:12px;color:var(--amber);font-weight:600">Top: $${top?top.amount:''}</span>
+        <button class="sm match-btn" onclick="rfaDecide('${p.id}','match')">Match</button>
+        <button class="sm pass-btn" onclick="rfaDecide('${p.id}','pass')">Pass</button>`;
+    } else if(match&&!isMyRFA){
+      const ms=myBid?(leading?`<span class="leading-tag">✓ $${myBid.amount}</span>`:`<span style="font-size:12px;color:var(--red);font-weight:600">✗ Outbid</span>`):'';
+      actions=`${cnt}<span style="font-size:11px;color:var(--amber)">Owner deciding…</span>${ms}`;
+    } else if(st==='won'){
+      const wy=winner===ME?`<span style="font-size:12px;color:var(--blue);font-weight:600">You won</span>`:'';
+      const wo=winner&&winner!==ME?`<span style="font-size:12px;color:var(--text2)">${COMM?'Won: '+winner:'Closed'}</span>`:'';
+      actions=`${wy}${wo}`;
+    } else {
+      const ms=myBid?(leading?`<span class="leading-tag">✓ $${myBid.amount}</span>`:`<span class="outbid-tag"><i class="ti ti-alert-triangle" style="font-size:11px"></i> Outbid</span>`):'';
+      const lim=atLimit?`<span class="limit-tag"><i class="ti ti-clock" style="font-size:11px"></i> Bid limit reached</span>`:'';
+      actions=`${cnt}${ms}${lim}<button class="sm primary" onclick="openBid('${p.id}')" ${atLimit?'disabled':''}>Bid</button>`;
+    }
+  } else {
+    const bids=(S.bids[p.id]||[]).slice().sort((a,b)=>b.amount-a.amount);
+    const list=bids.length?bids.map((b,i)=>`<span style="font-size:11px;font-family:'DM Mono',monospace;${i===0?'color:var(--text);font-weight:600':''}">${b.team}: $${b.amount}${i===0?' 👑':''}</span>`).join(' · '):`<span style="font-size:11px;color:var(--text2)">No bids</span>`;
+    const dec=p.rfaDecision?` <span style="font-size:10px;color:${p.rfaDecision==='match'?'var(--green)':'var(--red)'}"> (${p.rfaDecision})</span>`:'';
+    const wl=st==='won'&&winner?` <span style="font-size:10px;color:var(--blue)">→ ${winner}</span>`:'';
+    actions=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+      <span>${list}${dec}${wl}</span>
+      <button class="sm danger" onclick="removePlayer('${p.id}')">Remove</button>
+    </div>`;
+  }
+
+  return`<div class="pc${outbid?' outbid-card':''}">
+    <div class="pleft">
+      <div class="pname">${p.name}</div>
+      <div class="pmeta">${p.pos} · ${p.nfl||'FA'}${p.type==='RFA'&&p.originalOwner?' · '+p.originalOwner:''}</div>
+    </div>
+    <div class="pright">${tb}${sb}${timerH}${actions}</div>
+  </div>`;
+}
+
+function openBid(pid){
+  bidPid=pid;
+  const p=S.players.find(x=>x.id===pid);if(!p)return;
+  const myBid=getMyBid(pid);
+  const now=Date.now();
+  const rb=(S.bidHistory[pid]||[]).filter(e=>e.team===ME&&now-e.ts<BID_WINDOW).length;
+  const rem=MAX_BIDS-rb;
+  const area=document.getElementById('bid-area');if(!area)return;
+  area.innerHTML=`<div class="modal-overlay"><div class="modal-box">
+    <div class="modal-title">${p.name}</div>
+    <div class="modal-meta">${p.pos} · ${p.nfl||'FA'}${p.type==='RFA'?' · RFA ('+p.originalOwner+')':''}${myBid?' · Your bid: $'+myBid.amount:''}</div>
+    <div class="modal-quota">Bids remaining (12h): ${rem} / ${MAX_BIDS}</div>
+    <div id="modal-err" class="modal-err"><div class="modal-err-icon"><i class="ti ti-alert-circle"></i></div><div class="modal-err-txt" id="modal-err-txt"></div></div>
+    <div class="field" style="margin-bottom:.75rem">
+      <label>Bid amount ($)</label>
+      <input type="number" id="bid-amt" min="1" step="1" placeholder="Enter amount" style="font-size:16px" oninput="document.getElementById('modal-err').classList.remove('show')" onkeydown="if(event.key==='Enter')submitBid()">
+    </div>
+    <div class="modal-actions">
+      <button class="primary" style="flex:1" onclick="submitBid()">Place bid</button>
+      <button onclick="closeBid()">Cancel</button>
+    </div>
+  </div></div>`;
+  setTimeout(()=>document.getElementById('bid-amt')?.focus(),40);
+}
+function closeBid(){const a=document.getElementById('bid-area');if(a)a.innerHTML='';}
+function showMErr(msg){const e=document.getElementById('modal-err'),t=document.getElementById('modal-err-txt');if(e&&t){t.textContent=msg;e.classList.add('show');}}
+
+async function submitBid(){
+  const amt=parseFloat(document.getElementById('bid-amt')?.value);
+  if(isNaN(amt)||amt<=0){showMErr('Please enter a valid bid amount.');return;}
+  await loadS();
+  const pid=bidPid,top=getTop(pid),myBid=getMyBid(pid);
+  const now=Date.now();
+  if(!S.bidHistory)S.bidHistory={};
+  if(!S.bidHistory[pid])S.bidHistory[pid]=[];
+  const rb=S.bidHistory[pid].filter(e=>e.team===ME&&now-e.ts<BID_WINDOW).length;
+  if(rb>=MAX_BIDS){showMErr(`You've placed ${MAX_BIDS} bids on this player in the last 12 hours. Wait before bidding again.`);return;}
+  if(myBid&&amt<=myBid.amount){showMErr(`Your bid must be higher than your current bid of $${myBid.amount}.`);return;}
+  if(top&&top.team!==ME&&amt<=top.amount){showMErr(`That bid is too low — someone already has a higher bid. Raise your amount and try again.`);return;}
+  const bids=S.bids[pid]||[],idx=bids.findIndex(b=>b.team===ME);
+  const entry={team:ME,amount:amt,time:now};
+  if(idx>=0)bids[idx]=entry;else bids.push(entry);
+  S.bids[pid]=bids;
+  S.bidHistory[pid].push({team:ME,ts:now});
+  closeBid();await saveS();render();notify('Bid of $'+amt+' placed!','ok');
+}
+
+async function rfaDecide(pid,dec){
+  await loadS();const p=S.players.find(x=>x.id===pid);if(!p)return;
+  p.rfaDecision=dec;await saveS();render();
+  notify(dec==='match'?'Matched — player retained!':'Passed — high bidder wins.','ok');
+}
+
+function renderStats(){
+  const leading=S.players.filter(p=>{const t=getTop(p.id);return t&&t.team===ME&&getStatus(p)==='active';}).length;
+  const losing=S.players.filter(p=>{const t=getTop(p.id);return getMyBid(p.id)&&t&&t.team!==ME&&getStatus(p)==='active';}).length;
+  const won=S.players.filter(p=>getStatus(p)==='won'&&getWinner(p)===ME).length;
+  const match=S.players.filter(p=>getStatus(p)==='match'&&p.originalOwner===ME).length;
+  document.getElementById('my-stats').innerHTML=`
+    <div class="sc"><div class="snum">${leading}</div><div class="slbl">Leading</div></div>
+    <div class="sc${losing>0?' alert':''}"><div class="snum">${losing}</div><div class="slbl">Outbid</div></div>
+    <div class="sc"><div class="snum">${match}</div><div class="slbl">Needs decision</div></div>
+    <div class="sc"><div class="snum">${won}</div><div class="slbl">Won</div></div>`;
+}
+
+function renderOutbid(){
+  const ob=S.players.filter(p=>{const t=getTop(p.id),mb=getMyBid(p.id);return mb&&t&&t.team!==ME&&getStatus(p)==='active';});
+  const ban=document.getElementById('outbid-banner');if(!ban)return;
+  if(ob.length){
+    ban.classList.add('show');
+    document.getElementById('ob-title').textContent=ob.length===1?`You've been outbid on ${ob[0].name}!`:`You've been outbid on ${ob.length} players!`;
+    document.getElementById('ob-sub').textContent=ob.length===1?'Someone topped your bid. Hit Bid to stay in the running.':ob.map(p=>p.name).join(', ')+' — bid again to stay in the running.';
+  } else ban.classList.remove('show');
+}
+
+function renderBidList(){
+  const el=document.getElementById('my-bid-list');
+  const ps=S.players.filter(p=>pf(p,f1));
+  if(!ps.length){el.innerHTML='<div class="empty">No players match this filter.</div>';return;}
+  el.innerHTML='<div id="bid-area"></div>'+ps.map(p=>playerCard(p,'owner')).join('');
+}
+function renderAllList(){
+  const el=document.getElementById('all-player-list');
+  const ps=S.players.filter(p=>pf(p,f2));
+  if(!ps.length){el.innerHTML='<div class="empty">No players here yet.</div>';return;}
+  el.innerHTML=ps.map(p=>playerCard(p,'all')).join('');
+}
+function renderAdmin(){
+  const el=document.getElementById('admin-list');
+  const ps=S.players.filter(p=>pf(p,fA));
+  if(!ps.length){el.innerHTML='<div class="empty">No players match this filter.</div>';return;}
+  el.innerHTML=ps.map(p=>playerCard(p,'admin')).join('');
+}
+function renderTimers(){
+  document.querySelectorAll('[data-pid]').forEach(el=>{
+    const p=S.players.find(x=>x.id===el.dataset.pid);if(!p)return;
+    const rem=getRemMs(p);el.textContent=fmt(rem);
+    el.className='timer'+(rem!==null&&rem<3600000&&rem>0?' urgent':'');
+  });
+}
+function render(){
+  if(COMM){renderAdmin();renderBidList();}
+  else{renderStats();renderBidList();renderAllList();renderOutbid();}
+  updateCommBar();
+}
+
+function setF1(f,el){f1=f;document.querySelectorAll('#sec-bid .filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderBidList();}
+function setF2(f,el){f2=f;document.querySelectorAll('#sec-all .filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderAllList();}
+function setFA(f,el){fA=f;document.querySelectorAll('#sec-admin .filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderAdmin();}
+
+function switchTab(t){
+  ['bid','all','admin'].forEach(s=>document.getElementById('sec-'+s).classList.toggle('active',s===t));
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    const l=b.textContent.trim();
+    b.classList.toggle('active',(t==='bid'&&l==='My Bids')||(t==='all'&&l==='All Players')||(t==='admin'&&l.includes('Manage')));
+  });
+  render();
+}
+function toggleOwner(){
+  document.getElementById('add-owner-field').style.display=document.getElementById('add-type').value==='RFA'?'':'none';
+}
+function populateSelects(){
+  const lt=document.getElementById('login-team'),ao=document.getElementById('add-owner');
+  TEAMS.forEach(t=>{[lt,ao].forEach(sel=>{const o=document.createElement('option');o.value=t;o.textContent=t;sel.appendChild(o);});});
+}
+
+function doLogin(){
+  const t=document.getElementById('login-team').value;
+  if(!t){notify('Select your team','err');return;}
+  ME=t;COMM=false;enterApp();
+}
+function doCommLogin(){
+  const pw=prompt('Commissioner password:');
+  if(pw===COMM_PASS){ME='Commissioner';COMM=true;enterApp();
+    S.commSeen=Date.now();saveS();
+  } else if(pw!==null)notify('Wrong password','err');
+}
+function enterApp(){
+  document.getElementById('login-wrap').style.display='none';
+  document.getElementById('main-app').style.display='block';
+  document.getElementById('user-badge').textContent=ME;
+  if(COMM){
+    document.getElementById('tab-admin').style.display='';
+    document.getElementById('tab-all').style.display='none';
+  } else {
+    document.getElementById('tab-admin').style.display='none';
+    document.getElementById('tab-all').style.display='';
+    switchTab('bid');
+  }
+  loadS().then(()=>render());
+  pollT=setInterval(async()=>{
+    await loadS();render();
+    if(COMM){S.commSeen=Date.now();saveS();}
+  },POLL);
+  tickT=setInterval(renderTimers,1000);
+}
+function logout(){
+  ME=null;COMM=false;clearInterval(pollT);clearInterval(tickT);
+  document.getElementById('login-wrap').style.display='flex';
+  document.getElementById('main-app').style.display='none';
+  switchTab('bid');
+}
+
+async function addPlayer(){
+  const name=document.getElementById('add-name').value.trim();
+  if(!name){notify('Enter player name','err');return;}
+  const pos=document.getElementById('add-pos').value,nfl=document.getElementById('add-nfl').value.trim()||'FA';
+  const type=document.getElementById('add-type').value,oo=type==='RFA'?document.getElementById('add-owner').value:'';
+  if(type==='RFA'&&!oo){notify('Select original owner','err');return;}
+  const btn=document.getElementById('add-btn');btn.disabled=true;
+  await loadS();
+  const p={id:uid(),name,pos,nfl:nfl.toUpperCase(),type,originalOwner:oo,addedAt:Date.now()};
+  S.players.push(p);S.bids[p.id]=[];
+  document.getElementById('add-name').value='';document.getElementById('add-nfl').value='';
+  await saveS();btn.disabled=false;notify('Player added!','ok');render();
+}
+
+const VP=['WR','RB','QB','TE','K','DEF'];
+function parseCSV(){
+  const raw=document.getElementById('csv-input').value.trim();
+  if(!raw){notify('Paste CSV first','err');return;}
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  const rows=lines.map((line,i)=>{
+    const pts=line.split(',').map(s=>s.trim());
+    const name=pts[0]||'',pos=(pts[1]||'').toUpperCase(),nfl=(pts[2]||'FA').toUpperCase();
+    const type=(pts[3]||'UFA').toUpperCase()==='RFA'?'RFA':'UFA';
+    const oo=type==='RFA'?(pts[4]||''):'';
+    let err='';
+    if(!name)err='Missing name';
+    else if(!VP.includes(pos))err='Bad pos: '+pos;
+    else if(type==='RFA'&&!oo)err='Needs owner';
+    else if(type==='RFA'&&!TEAMS.includes(oo))err='Unknown: '+oo;
+    return{name,pos,nfl,type,oo,err,line:i+1};
+  });
+  const ok=rows.filter(r=>!r.err).length,bad=rows.filter(r=>r.err).length;
+  document.getElementById('csv-preview').innerHTML=`
+    <div style="margin-bottom:8px;font-size:12px"><span style="color:var(--green);font-weight:600">${ok} valid</span>${bad?` · <span style="color:var(--red);font-weight:600">${bad} errors</span>`:''}</div>
+    <div style="overflow-x:auto"><table class="ptable">
+      <thead><tr><th>#</th><th>Name</th><th>Pos</th><th>NFL</th><th>Type</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr class="${r.err?'err':''}"><td>${r.line}</td><td>${r.name}</td><td>${r.pos}</td><td>${r.nfl}</td><td>${r.type}</td><td>${r.oo||'—'}</td><td>${r.err?'⚠ '+r.err:'✓'}</td></tr>`).join('')}</tbody>
+    </table></div>
+    ${ok?`<div style="margin-top:10px"><button class="primary" onclick="commitCSV()">Import ${ok} player${ok!==1?'s':''}</button></div>`:''}`;
+}
+async function commitCSV(){
+  const lines=document.getElementById('csv-input').value.trim().split('\n').map(l=>l.trim()).filter(Boolean);
+  await loadS();let count=0;
+  lines.forEach(line=>{
+    const pts=line.split(',').map(s=>s.trim());
+    const name=pts[0]||'',pos=(pts[1]||'').toUpperCase(),nfl=(pts[2]||'FA').toUpperCase();
+    const type=(pts[3]||'UFA').toUpperCase()==='RFA'?'RFA':'UFA',oo=type==='RFA'?(pts[4]||''):'';
+    if(!name||!VP.includes(pos))return;
+    if(type==='RFA'&&(!oo||!TEAMS.includes(oo)))return;
+    const p={id:uid(),name,pos,nfl,type,originalOwner:oo,addedAt:Date.now()};
+    S.players.push(p);S.bids[p.id]=[];count++;
+  });
+  await saveS();document.getElementById('csv-input').value='';document.getElementById('csv-preview').innerHTML='';
+  notify(`${count} players imported!`,'ok');render();
+}
+async function removePlayer(pid){
+  if(!confirm('Remove this player?'))return;
+  await loadS();S.players=S.players.filter(p=>p.id!==pid);delete S.bids[pid];
+  await saveS();notify('Removed','ok');render();
+}
+async function clearAll(){
+  if(!confirm('Clear ALL auction data? Cannot be undone.'))return;
+  S={players:[],bids:{},bidHistory:{},commSeen:null};await saveS();notify('Cleared','ok');render();
+}
+
+(async()=>{
+  populateSelects();
+  await loadS();
+  document.getElementById('loading').style.display='none';
+  document.getElementById('login-wrap').style.display='flex';
+})();
+</script>
+</body>
+</html>
